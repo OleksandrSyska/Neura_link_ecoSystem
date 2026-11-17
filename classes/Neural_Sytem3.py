@@ -26,7 +26,6 @@ class NN(): # creates empty Neural Network in list format
         for _ in range(self.HLCC+1):
             self.biases.append([])
 
-
     def generate_random_dna(self,weight_range,bias_range,round_range):
         self.weights = []
         self.biases = []
@@ -54,7 +53,6 @@ class NN(): # creates empty Neural Network in list format
         for _ in range(self.ONC):
             self.biases[-1].append(round(r.uniform(-bias_range,bias_range),round_range))
 
-    
     def get_dna(self): # returns dna
         return [
         [layer.copy() for layer in self.weights],

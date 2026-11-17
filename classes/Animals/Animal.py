@@ -5,13 +5,13 @@ class Animal():
         self.rect.center = starting_destination
 
         self.state = {
-            "health":0, # 0-100
+            "health":0, # 0-1
             "hunger":0, # 0-100
             "thirst":0, # 0-100
             "age":0, # 0-100; <25:baby ; >25: adult, can breed
             "fitness":0, # to detemine how well it was in generation
             "parent":0, # 0/1; determine if this specie has bred
-            "energy":0 # 0-100; movement -E, food/water +E
+            "energy":1000 # 0-100; movement -E, food/water +E
         }
 
         self.NS = NS
