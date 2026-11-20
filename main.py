@@ -4,6 +4,7 @@ from classes.Neural_Sytem3 import NN
 import value_control.settings as SET
 from classes.Animals.Mouse import Mouse
 from classes.Back_Ground import BG
+from classes.Sensor import Sensor
 FPS = 60
 fl_running = True
 g.init()
@@ -34,6 +35,7 @@ for index in range(SET.count):
 #test_subject_mouse_1 = Mouse((100,100),NN(24,3,48,2))
 #test_subject_mouse_1.NS.generate_random_dna(SET.weight_range,SET.bias_range,2)
 bg = BG(tiles,[trees,water],SET.SCW,SET.SCH)
+sensor = Sensor(8)
 clock = g.time.Clock()
 while fl_running:
     for event in g.event.get():
@@ -53,10 +55,15 @@ while fl_running:
     '''
     bg.draw(sc)
     for mouse in mouses:
+        #mouse.move(
+        #[randint(0, 1) * 8 for _ in range(8)],
+        #[randint(0, 1) * 8 for _ in range(8)],
+        #[randint(0, 1) * 8 for _ in range(8)]
+        #)
         mouse.move(
-        [randint(0, 1) * 8 for _ in range(8)],
-        [randint(0, 1) * 8 for _ in range(8)],
-        [randint(0, 1) * 8 for _ in range(8)]
+            [randint(0, 1) * 8 for _ in range(8)],
+            [randint(0, 1) * 8 for _ in range(8)],
+            sensor.detect(mouse.get_pos(),mouses)
         )
         mouse.draw(sc)
     g.display.update()

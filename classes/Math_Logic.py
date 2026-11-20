@@ -4,3 +4,6 @@ class Math_Logic():
         return m.cos(m.radians(angle)) * multiplier
     def calc_ver_vec(angle,multiplier): #calculate_vertical_vector
         return m.sin(m.radians(angle)) * -multiplier
+    def pythagor(A,B):
+        C = m.sqrt(A^2+B^2)
+        return C

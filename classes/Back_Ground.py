@@ -5,7 +5,7 @@ from random import randint, uniform, choice
 from classes.colors import WHITE
 
 
-class BG:
+class BG():
     def __init__(self, tiles, objects, SCW, SCH):
         self.tiles = tiles
         self.trees = objects[0]
