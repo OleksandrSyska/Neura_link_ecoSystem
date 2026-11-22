@@ -2,4 +2,19 @@ neighbors water to not create BAZINY
 
 mouse breed
 1 chose appropriate values
+3. One thing I'd consider
+Currently, your mouse loses 0.1 energy every time move() is called.
+
+If your game runs at 60 FPS, that's:
+\[
+0.1 \cdot 60 = 6
+\]
+
+So it loses 6 energy per second, even if it barely moves.
+
+I'd eventually make energy consumption depend on actual movement distance.
+
+
 2 classes/Animals/Mouse.py: recalculate to apropriate value
+
+3 classes/Food.py: 

@@ -1,7 +1,7 @@
 from classes.Animals.Animal import Animal
 import pygame as g
 import random
-
+from math import hypot
 
 class Mouse(Animal):
     def __init__(self, starting_destination, NS):
@@ -25,31 +25,50 @@ class Mouse(Animal):
         if self.state["energy"] <= 0:
             return
         dx = dy = 0
+        
+        """ old version
         food_input = []
         predator_input = []
         mate_input = []
-
         for food in food_input_raw:
             food_input.append(food/100)
         for predator in predator_input_raw:
             predator_input.append(predator/100)
         for mate in mate_input_raw:
             mate_input.append(mate/100)
-
-        output = self.NS.predict(
-            food_input+predator_input+mate_input
-        )
+        """
+        inputs = [
+            x / 100
+            for group in (
+                food_input_raw,
+                predator_input_raw,
+                mate_input_raw
+            )
+            for x in group
+        ]
         
-        output # TODO 2
-        dx = output[0]
-        dy = output[1]
+        output = self.NS.predict(inputs)
+        dx, dy = output
+        length = hypot(dx, dy)
 
+        if length > 1:
+            dx /= length
+            dy /= length
+
+    
+        # Movement
         super().move(
             dx * self.stats["max_speed"],
             dy * self.stats["max_speed"]
         )
 
-        self.state["energy"] -= 0.1 #FIXME 1
+        # Energy consumption
+        self.state["energy"] = max( #FIXME 1
+            0,
+            self.state["energy"] - 0.1
+        )
+
+        
 
     def eat(self):
         self.state["hunger"] = max(

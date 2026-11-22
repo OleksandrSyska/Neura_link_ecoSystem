@@ -3,7 +3,9 @@ from random import randint
 from classes.Neural_Sytem3 import NN
 import value_control.settings as SET
 from classes.Animals.Mouse import Mouse
+from classes.Sensor import Sensor
 from classes.Back_Ground import BG
+from classes.Food_spawner import Food_spawner
 FPS = 60
 fl_running = True
 g.init()
@@ -34,6 +36,9 @@ for index in range(SET.count):
 #test_subject_mouse_1 = Mouse((100,100),NN(24,3,48,2))
 #test_subject_mouse_1.NS.generate_random_dna(SET.weight_range,SET.bias_range,2)
 bg = BG(tiles,[trees,water],SET.SCW,SET.SCH)
+food_spawner = Food_spawner(SET.SCW, SET.SCH, max_food=100)
+food_spawner.spawn(50)
+sensor = Sensor(8)
 clock = g.time.Clock()
 while fl_running:
     for event in g.event.get():
@@ -41,22 +46,23 @@ while fl_running:
             if event.key == g.K_ESCAPE:
                 fl_running = False
 
-    
 
     '''
     test_subject_mouse_1.move(
-        [randint(0, 1) * 8 for _ in range(8)],
-        [randint(0, 1) * 8 for _ in range(8)],
-        [randint(0, 1) * 8 for _ in range(8)]
+        [randint(-100, 100) for _ in range(8)],
+        [randint(-100, 100) for _ in range(8)],
+        [randint(-100, 100) for _ in range(8)]
     )
     test_subject_mouse_1.draw(sc)
     '''
     bg.draw(sc)
+    food_spawner.update()
+    food_spawner.draw(sc)
     for mouse in mouses:
         mouse.move(
-        [randint(0, 1) * 8 for _ in range(8)],
-        [randint(0, 1) * 8 for _ in range(8)],
-        [randint(0, 1) * 8 for _ in range(8)]
+        sensor.detect_object(mouse.get_pos(), food_spawner.foods, mouse.get_stats()["vision"]), # food
+        sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"]), # predator
+        sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"])  # mate
         )
         mouse.draw(sc)
     g.display.update()

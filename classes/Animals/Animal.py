@@ -13,7 +13,11 @@ class Animal():
             "parent":0, # 0/1; determine if this specie has bred
             "energy":1000 # 0-100; movement -E, food/water +E
         }
-
+        self.stats = {
+            "max_speed": 2,
+            "max_health": 1,
+            "vision": 100
+        }
         self.NS = NS
 
 
@@ -32,3 +36,9 @@ class Animal():
 
     def get_pos(self):
         return self.rect
+
+    def get_stats(self):
+        return self.stats
+    
+    def get_state(self):
+        return self.state
