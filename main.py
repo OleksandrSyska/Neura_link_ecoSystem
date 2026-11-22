@@ -5,7 +5,11 @@ import value_control.settings as SET
 from classes.Animals.Mouse import Mouse
 from classes.Sensor import Sensor
 from classes.Back_Ground import BG
+<<<<<<< HEAD
 from classes.Food_spawner import Food_spawner
+=======
+from classes.Sensor import Sensor
+>>>>>>> 02626fafd9fa88ac4a7c0f7751fbdf36b621d8e5
 FPS = 60
 fl_running = True
 g.init()
@@ -59,6 +63,11 @@ while fl_running:
     food_spawner.update()
     food_spawner.draw(sc)
     for mouse in mouses:
+        #mouse.move(
+        #[randint(0, 1) * 8 for _ in range(8)],
+        #[randint(0, 1) * 8 for _ in range(8)],
+        #[randint(0, 1) * 8 for _ in range(8)]
+        #)
         mouse.move(
         sensor.detect_object(mouse.get_pos(), food_spawner.foods, mouse.get_stats()["vision"]), # food
         sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"]), # predator

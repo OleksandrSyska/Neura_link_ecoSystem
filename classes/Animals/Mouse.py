@@ -97,3 +97,4 @@ class Mouse(Animal):
 
         return Mouse(self.rect.center, self.NS)
         '''
+    
