@@ -7,6 +7,7 @@ from classes.Sensor import Sensor
 from classes.Back_Ground import BG
 from classes.Food_spawner import Food_spawner
 from classes.Sensor import Sensor
+from classes.Select_sort import Select_sort
 FPS = 60
 fl_running = True
 g.init()
@@ -31,7 +32,7 @@ water = [
 ]
 mouses = []
 for index in range(SET.count):
-    mouses.append(Mouse((500,500),NN(24,3,48,2)))
+    mouses.append(Mouse((500,500),NN(8,3,48,2),SET.SCW,SET.SCH))
     mouses[index].NS.generate_random_dna(SET.weight_range,SET.bias_range,2)
 
 #test_subject_mouse_1 = Mouse((100,100),NN(24,3,48,2))
@@ -47,6 +48,28 @@ while fl_running:
             if event.key == g.K_ESCAPE:
                 fl_running = False
             if event.key == g.K_SPACE:
+                #TODO cross DNA
+                #mouses = Select_sort(mouses,5)
+    
+                mouses = Select_sort(mouses,1)
+                best_dna = mouses[0]
+                for mouse in mouses:
+                    if mouse == mouses[0]:
+                        continue
+                    mouse.NS.mutate(
+                        SET.min_weight_mutation,
+                        SET.max_weight_mutation,
+                        SET.weight_mutation_range,
+                        SET.min_bias_mutation,
+                        SET.max_bias_mutation,
+                        SET.bias_mutation_range,
+                        SET.round_range
+                        )
+                for mouse in mouses:
+                    mouse.reset()
+
+
+                '''
                 best_indexes = []
                 best_fitness = 0
                 for i in range(len(mouses)):                 
@@ -62,6 +85,7 @@ while fl_running:
                     if i not in best_indexes:
                         temp.remove(mouses[i])
                 mouses = temp.copy()
+                '''
 
 
 
@@ -84,8 +108,6 @@ while fl_running:
         #)
         mouse.move(
         sensor.detect_object(mouse.get_pos(), food_spawner.foods, mouse.get_stats()["vision"]), # food
-        sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"]), # predator
-        sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"])  # mate
         )
         for food in food_spawner.foods:
             if mouse.get_pos().colliderect(food):

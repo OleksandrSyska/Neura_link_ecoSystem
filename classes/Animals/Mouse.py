@@ -4,12 +4,12 @@ import random
 from math import hypot
 
 class Mouse(Animal):
-    def __init__(self, starting_destination, NS):
+    def __init__(self, starting_destination, NS, SCW,SCH):
         image = g.image.load(
             "src/Animals/mouse_gpt_alpha3.png"
         ).convert_alpha()
 
-        super().__init__(image, starting_destination, NS)
+        super().__init__(image, starting_destination, NS , SCW,SCH)
 
         self.species = "mouse"
 
@@ -21,7 +21,7 @@ class Mouse(Animal):
 
         self.state["health"] = self.stats["max_health"]
 
-    def move(self,food_input_raw,predator_input_raw,mate_input_raw):
+    def move(self,food_input_raw):
         if self.state["energy"] <= 0:
             return
         dx = dy = 0
@@ -41,8 +41,6 @@ class Mouse(Animal):
             x / 100
             for group in (
                 food_input_raw,
-                predator_input_raw,
-                mate_input_raw
             )
             for x in group
         ]
