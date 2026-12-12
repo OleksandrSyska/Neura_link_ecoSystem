@@ -63,22 +63,21 @@ class Mouse(Animal):
         )
 
         # Energy consumption
+        '''
         self.state["energy"] = max( #FIXME 1
             0,
             self.state["energy"] - 0.1
         )
+        '''
 
         
 
-    def eat(self):
-        self.state["hunger"] = max(
-            0,
-            self.state["hunger"] - 30 #FIXME 1
-        )
+    def eat(self,energy):
+        self.state["fitness"] += 1
 
         self.state["energy"] = min(
             100,
-            self.state["energy"] + 20 #FIXME 1
+            self.state["energy"] + energy #FIXME 1
         )
 
     def breed(self):

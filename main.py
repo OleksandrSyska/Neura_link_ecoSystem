@@ -5,11 +5,8 @@ import value_control.settings as SET
 from classes.Animals.Mouse import Mouse
 from classes.Sensor import Sensor
 from classes.Back_Ground import BG
-<<<<<<< HEAD
 from classes.Food_spawner import Food_spawner
-=======
 from classes.Sensor import Sensor
->>>>>>> 02626fafd9fa88ac4a7c0f7751fbdf36b621d8e5
 FPS = 60
 fl_running = True
 g.init()
@@ -49,6 +46,23 @@ while fl_running:
         if event.type == g.KEYDOWN:
             if event.key == g.K_ESCAPE:
                 fl_running = False
+            if event.key == g.K_SPACE:
+                best_indexes = []
+                best_fitness = 0
+                for i in range(len(mouses)):                 
+                    if mouses[i].state["fitness"] > best_fitness:
+                        best_indexes.clear()
+                        best_indexes.append(i)
+                        best_fitness = mouses[i].state["fitness"]
+                    elif mouses[i].state["fitness"] == best_fitness:
+                        best_indexes.append(i)
+
+                temp = mouses.copy()
+                for i in range(len(mouses)):
+                    if i not in best_indexes:
+                        temp.remove(mouses[i])
+                mouses = temp.copy()
+
 
 
     '''
@@ -73,6 +87,10 @@ while fl_running:
         sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"]), # predator
         sensor.detect_object(mouse.get_pos(), mouses, mouse.get_stats()["vision"])  # mate
         )
+        for food in food_spawner.foods:
+            if mouse.get_pos().colliderect(food):
+                mouse.eat(10)
+                food_spawner.remove(food)
         mouse.draw(sc)
     g.display.update()
     clock.tick(FPS)

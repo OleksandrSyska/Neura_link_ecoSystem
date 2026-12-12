@@ -5,7 +5,7 @@ class Sensor():
     def detect(self,self_destination,object_list): # old version
         print(type(object_list))
 
-        
+
         output = []
         max_vision = 100
         for object in object_list:
