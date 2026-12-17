@@ -18,3 +18,26 @@ I'd eventually make energy consumption depend on actual movement distance.
 2 classes/Animals/Mouse.py: recalculate to apropriate value
 
 3 classes/Food.py: 
+
+
+
+
+
+
+
+
+cil: grfy zobrazeni 
+sledovat:
+mutace
+cetnost (%)
+sila mutace
+deelay
+
+pocet/jak casto => krizeni
+
+vision_range
+
+dx a dy normalizace:
+delka
+
+DEADLINE V PRUBEHU LEDNA
