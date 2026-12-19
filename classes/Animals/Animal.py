@@ -1,9 +1,11 @@
+from math import hypot
+from pygame import Vector2
 class Animal():
     def __init__(self,image,starting_destination,NS,SCW,SCH):
         self.image = image
-        self.rect = self.image.get_rect()
         self.starting_destination = starting_destination
-        self.rect.center = self.starting_destination
+        self.pos = Vector2(self.starting_destination)
+        self.rect = self.image.get_rect(center=self.pos)
         self.SCW = SCW
         self.SCH = SCH
         self.state = {
@@ -24,16 +26,20 @@ class Animal():
         self.NS = NS
 
 
-    def draw(self,sc):
-        sc.blit(self.image,self.rect)
+    def draw(self, sc):
+        self.rect.center = self.pos
+        sc.blit(self.image, self.rect)
 
     def move(self,dx,dy):
-        new_dx = self.rect.centerx + dx
-        new_dy = self.rect.centery + dy
+        #print(f"dx: {dx} ; dy: {dy}")
+        
+        new_dx = self.pos.x + dx
+        new_dy = self.pos.y + dy
+
         if new_dx > 16 and new_dx < self.SCW-16:
-            self.rect.centerx = new_dx
+            self.pos.x = new_dx
         if new_dy > 16 and new_dy < self.SCH-16:
-            self.rect.centery = new_dy
+            self.pos.y = new_dy
 
     def breed(self):
         pass
@@ -41,11 +47,14 @@ class Animal():
     def eat(self):
         pass
 
-    def get_pos(self):
+    def get_rect(self):
         return self.rect
+
+    def get_pos(self):
+        return self.pos
     
     def set_pos(self,new_pos):
-        self.rect.center = new_pos
+        self.pos = Vector2(new_pos)
 
     def get_stats(self):
         return self.stats
@@ -64,4 +73,4 @@ class Animal():
         "energy":1000, # 0-100; movement -E, food/water +E
         "fitness":0
         }
-        self.rect.center = self.starting_destination
+        self.pos = Vector2(self.starting_destination)

@@ -9,18 +9,18 @@ class Sensor():
         output = []
         max_vision = 100
         for object in object_list:
-            dx = self_destination[0] - object.get_pos()[0]
-            dy = self_destination[1] - object.get_pos()[1]
+            dx = self_destination[0] - object.get_pos().x
+            dy = self_destination[1] - object.get_pos().y
             d = hypot(dx,dy)
             output.append(100*max(0, 1-d/max_vision))
         return output
     
-    def detect_object(self, self_rect, objects, max_vision):
+    def detect_object(self, self_pos, objects, max_vision):
         sensor = [0] * 8
 
         for object in objects:
-            dx = object.rect.centerx - self_rect.centerx
-            dy = object.rect.centery - self_rect.centery
+            dx = object.get_pos().x - self_pos.x
+            dy = object.get_pos().y - self_pos.y
 
             distance = hypot(dx, dy)
 

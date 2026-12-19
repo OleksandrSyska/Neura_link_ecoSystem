@@ -17,3 +17,4 @@ min_bias_mutation = 5
 max_bias_mutation = 10 # half 
 round_range = 2
 auto_gen_time = 5000
+fl_FULLSCREEN = False

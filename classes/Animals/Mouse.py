@@ -46,18 +46,17 @@ class Mouse(Animal):
         ]
         
         output = self.NS.predict(inputs)
-        dx, dy = output
+        dx, dy, intensity = output
         length = hypot(dx, dy)
-
-        if length > 1:
+        if length > 0:
             dx /= length
             dy /= length
-
-    
+        intensity = (intensity + 1) / 2
+        speed = intensity * self.stats["max_speed"]
         # Movement
         super().move(
-            dx * self.stats["max_speed"],
-            dy * self.stats["max_speed"]
+            dx*speed,
+            dy*speed,
         )
 
         # Energy consumption
@@ -94,4 +93,3 @@ class Mouse(Animal):
 
         return Mouse(self.rect.center, self.NS)
         '''
-    
