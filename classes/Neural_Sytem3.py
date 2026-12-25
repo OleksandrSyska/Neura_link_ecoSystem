@@ -156,3 +156,26 @@ class NN(): # creates empty Neural Network in list format
         mutation_count = r.randint(min_bias_mutation,max_bias_mutation) # choses between min and max amount to mutate
         for layer_index, bias_index in r.sample(bias_positions, mutation_count):    
             self.biases[layer_index][bias_index] += round(r.uniform(-bias_mutation_range,bias_mutation_range),round_range)
+
+    def cross_mutation(self, parent1_dna, parent2_dna):
+
+        parent1_weights, parent1_biases = parent1_dna
+        parent2_weights, parent2_biases = parent2_dna
+
+        # WEIGHTS
+        for layer_index, layer in enumerate(self.weights):
+            for index in range(len(layer)):
+
+                self.weights[layer_index][index] = r.choice([
+                    parent1_weights[layer_index][index],
+                    parent2_weights[layer_index][index]
+                ])
+
+        # BIASES
+        for layer_index, layer in enumerate(self.biases):
+            for index in range(len(layer)):
+
+                self.biases[layer_index][index] = r.choice([
+                    parent1_biases[layer_index][index],
+                    parent2_biases[layer_index][index]
+                ])

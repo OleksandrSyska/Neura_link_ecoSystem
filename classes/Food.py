@@ -4,7 +4,6 @@ from random import randint
 
 class Food:
     def __init__(self, pos):
-        self.energy = 25
         self.side = 6
         self.pos = g.Vector2(pos)
 

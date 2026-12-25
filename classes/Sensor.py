@@ -16,7 +16,7 @@ class Sensor():
         return output
     
     def detect_object(self, self_pos, objects, max_vision):
-        sensor = [0] * 8
+        sensor = [0.0] * 8
 
         for object in objects:
             dx = object.get_pos().x - self_pos.x
@@ -27,13 +27,11 @@ class Sensor():
             if distance > max_vision:
                 continue
 
-            intensity = int(100 * (1 - distance / max_vision))
-
+            #intensity = int(100 * (1 - distance / max_vision))
+            intensity = 1 - distance / max_vision # GPT VEERS
             angle = degrees(atan2(dy, dx))
-            sector = round((angle + 90) / 45) % 8 # determine the sector
-
-            # Only keep the strongest signal
-            if intensity > sensor[sector]:
-                sensor[sector] = intensity
+            #sector = round((angle + 90) / 45) % 8 # determine the sector
+            sector = int((angle + 112.5) // 45) % 8 # GPT VEERS
+            sensor[sector] = max(sensor[sector], intensity)
 
         return sensor

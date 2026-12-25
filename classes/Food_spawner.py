@@ -2,10 +2,11 @@ from random import randint
 from classes.Food import Food
 
 class Food_spawner():
-    def __init__(self, width, height, max_food=100):
+    def __init__(self, width, height, max_food=100, energy_gain = 20):
         self.width = width
         self.height = height
         self.max_food = max_food
+        self.energy_gain = energy_gain
 
         self.foods = []
 
@@ -30,3 +31,10 @@ class Food_spawner():
     def remove(self, food):
         if food in self.foods:
             self.foods.remove(food)
+
+    def get_energy(self, count = 1):
+        return self.energy_gain * count
+
+    def reset(self):
+        self.foods.clear()
+        self.spawn(50)

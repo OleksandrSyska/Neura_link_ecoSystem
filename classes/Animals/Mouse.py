@@ -1,15 +1,16 @@
 from classes.Animals.Animal import Animal
 import pygame as g
-import random
 from math import hypot
 
 class Mouse(Animal):
-    def __init__(self, starting_destination, NS, SCW,SCH):
-        image = g.image.load(
+    def __init__(self, NS, SCW,SCH):
+        image1 = g.image.load(
             "src/Animals/mouse_gpt_alpha3.png"
         ).convert_alpha()
-
-        super().__init__(image, starting_destination, NS , SCW,SCH)
+        image2 = g.image.load(
+            "src/Animals/mouse_gpt_alpha3_dead.png"
+            ).convert_alpha()
+        super().__init__(image1,image2,NS,SCW,SCH)
 
         self.species = "mouse"
 
@@ -21,30 +22,13 @@ class Mouse(Animal):
 
         self.state["health"] = self.stats["max_health"]
 
-    def move(self,food_input_raw):
+    def move(self,inputs):
+        if self.state["alive"] == 0:
+            return
         if self.state["energy"] <= 0:
+            super().die()
             return
         dx = dy = 0
-        
-        """ old version
-        food_input = []
-        predator_input = []
-        mate_input = []
-        for food in food_input_raw:
-            food_input.append(food/100)
-        for predator in predator_input_raw:
-            predator_input.append(predator/100)
-        for mate in mate_input_raw:
-            mate_input.append(mate/100)
-        """
-        inputs = [
-            x / 100
-            for group in (
-                food_input_raw,
-            )
-            for x in group
-        ]
-        
         output = self.NS.predict(inputs)
         dx, dy, intensity = output
         length = hypot(dx, dy)
@@ -58,27 +42,27 @@ class Mouse(Animal):
             dx*speed,
             dy*speed,
         )
-
         # Energy consumption
-        '''
-        self.state["energy"] = max( #FIXME 1
+        consumption = abs(dx*speed) + abs(dy*speed)
+        self.state["energy"] = max(
             0,
-            self.state["energy"] - 0.1
+            self.state["energy"]-consumption
         )
-        '''
-
-        
+        self.state["energy_used"] += consumption
 
     def eat(self,energy):
-        self.state["fitness"] += 1
+        if self.state["alive"] == 0:
+            return
+        self.state["food_eaten"] += 1
 
         self.state["energy"] = min(
-            100,
-            self.state["energy"] + energy #FIXME 1
+            10000,
+            self.state["energy"] + energy
         )
 
     def breed(self):
-        pass
+        if self.state["alive"] == 0:
+            return
         '''
         if self.state["age"] < 25:
             return None

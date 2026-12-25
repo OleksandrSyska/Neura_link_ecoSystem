@@ -1,22 +1,29 @@
 from math import hypot
 from pygame import Vector2
+from random import randint
 class Animal():
-    def __init__(self,image,starting_destination,NS,SCW,SCH):
-        self.image = image
-        self.starting_destination = starting_destination
-        self.pos = Vector2(self.starting_destination)
-        self.rect = self.image.get_rect(center=self.pos)
+    def __init__(self,alive_image,dead_image,NS,SCW,SCH):
+        self.alive_image = alive_image
+        self.dead_image = dead_image
+        self.image = self.alive_image
         self.SCW = SCW
         self.SCH = SCH
+        self.starting_destination = (
+            randint(16,self.SCW-16),
+            randint(16,self.SCH-16)
+            )
+        self.pos = Vector2(self.starting_destination)
+        self.rect = self.image.get_rect(center=self.pos)
         self.state = {
-            "health":0, # 0-1
-            "hunger":0, # 0-100
-            "thirst":0, # 0-100
-            "age":0, # 0-100; <25:baby ; >25: adult, can breed
+            "alive":1, # 0-1
+            #"hunger":0, # 0-100 | REDUNDANT
+            #"thirst":0, # 0-100 | NOT YET
+            #"age":0, # 0-100; <25:baby ; >25: adult, can breed | NOT YET
             "fitness":0, # to detemine how well it was in generation
-            "parent":0, # 0/1; determine if this specie has bred
-            "energy":1000, # 0-100; movement -E, food/water +E
-            "fitness":0
+            #"parent":0, # 0/1; determine if this specie has bred | NOT YET
+            "energy":10000, # 0-100; movement -E, food/water +E
+            "energy_used":0,
+            "food_eaten":0
         }
         self.stats = {
             "max_speed": 2,
@@ -31,8 +38,6 @@ class Animal():
         sc.blit(self.image, self.rect)
 
     def move(self,dx,dy):
-        #print(f"dx: {dx} ; dy: {dy}")
-        
         new_dx = self.pos.x + dx
         new_dy = self.pos.y + dy
 
@@ -64,13 +69,26 @@ class Animal():
 
     def reset(self):
         self.state = {
-        "health":0, # 0-1
-        "hunger":0, # 0-100
-        "thirst":0, # 0-100
-        "age":0, # 0-100; <25:baby ; >25: adult, can breed
-        "fitness":0, # to detemine how well it was in generation
-        "parent":0, # 0/1; determine if this specie has bred
-        "energy":1000, # 0-100; movement -E, food/water +E
-        "fitness":0
+            "alive":1, # 0-1
+            #"hunger":0, # 0-100 | REDUNDANT
+            #"thirst":0, # 0-100 | NOT YET
+            #"age":0, # 0-100; <25:baby ; >25: adult, can breed | NOT YET
+            "fitness":0, # to detemine how well it was in generation
+            #"parent":0, # 0/1; determine if this specie has bred | NOT YET
+            "energy":10000, # 0-100; movement -E, food/water +E
+            "energy_used":0,
+            "food_eaten":0
         }
+        self.starting_destination = (
+            randint(16,self.SCW-16),
+            randint(16,self.SCH-16)
+        )
         self.pos = Vector2(self.starting_destination)
+        self.image = self.alive_image
+
+    def die(self):
+        self.state["alive"] = 0
+        self.image = self.dead_image
+
+    def fitness_function(self):
+        self.state["fitness"] = self.state["food_eaten"]*10 
